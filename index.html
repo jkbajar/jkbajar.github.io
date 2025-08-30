@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JK Bajar Ateli Mandi - Food Delivery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .hamburger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        
+        .nav-menu {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header Section -->
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://i.ibb.co/DDp3KCRS/media.jpg" alt="JK Bajar Logo" class="h-12 md:h-16 rounded-full">
+                <span class="ml-3 text-xl font-bold text-orange-600">JK Bajar</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-10">
+                <a href="#home" class="text-gray-700 hover:text-orange-600 font-medium">Home</a>
+                <a href="#menu" class="text-gray-700 hover:text-orange-600 font-medium">Menu</a>
+                <a href="#about" class="text-gray-700 hover:text-orange-600 font-medium">About</a>
+                <a href="#contact" class="text-gray-700 hover:text-orange-600 font-medium">Contact</a>
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger" id="hamburger">
+                <div class="bar w-6 h-0.5 bg-gray-700 my-1.5"></div>
+                <div class="bar w-6 h-0.5 bg-gray-700 my-1.5"></div>
+                <div class="bar w-6 h-0.5 bg-gray-700 my-1.5"></div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Navigation Menu -->
+        <div class="md:hidden nav-menu h-0 overflow-hidden" id="nav-menu">
+            <div class="container mx-auto px-6 py-4 bg-white flex flex-col space-y-4">
+                <a href="#home" class="text-gray-700 hover:text-orange-600 font-medium">Home</a>
+                <a href="#menu" class="text-gray-700 hover:text-orange-600 font-medium">Menu</a>
+                <a href="#about" class="text-gray-700 hover:text-orange-600 font-medium">About</a>
+                <a href="#contact" class="text-gray-700 hover:text-orange-600 font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section pt-32 pb-24 md:pt-40 md:pb-32 text-white text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Ateli ka Apna Online Food Delivery Bajar</h1>
+            <p class="text-xl md:text-2xl mb-8">Home delivery across Ateli Block – 46 Villages</p>
+            <a href="#menu" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 inline-block">
+                Order Now
+            </a>
+        </div>
+    </section>
+
+    <!-- USP Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Choose Us?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- USP 1 -->
+                <div class="fade-in text-center p-6 bg-gray-50 rounded-lg shadow-md">
+                    <div class="text-orange-600 text-5xl mb-4">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fast Home Delivery</h3>
+                    <p class="text-gray-600">Quick and reliable delivery to your doorstep across all 46 villages.</p>
+                </div>
+                
+                <!-- USP 2 -->
+                <div class="fade-in text-center p-6 bg-gray-50 rounded-lg shadow-md">
+                    <div class="text-orange-600 text-5xl mb-4">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fresh & Hygienic Food</h3>
+                    <p class="text-gray-600">We ensure the highest quality and hygiene standards in all our food items.</p>
+                </div>
+                
+                <!-- USP 3 -->
+                <div class="fade-in text-center p-6 bg-gray-50 rounded-lg shadow-md">
+                    <div class="text-orange-600 text-5xl mb-4">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Support Local Restaurants</h3>
+                    <p class="text-gray-600">We partner with local restaurants to bring you authentic flavors while supporting our community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Popular Categories</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md text-center p-6">
+                    <div class="text-orange-600 text-5xl mb-4">
+                        <i class="fas fa-pizza-slice"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Pizza</h3>
+                    <p class="text-gray-600">Delicious pizzas with various toppings</p>
+                </div>
+                
+                <!-- Category 2 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md text-center p-6">
+                    <div class="text-orange-600 text-5xl mb-4">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">North Indian</h3>
+                    <p class="text-gray-600">Authentic North Indian cuisine</p>
+                </div>
+                
+                <!-- Category 3 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md text-center p-6">
+                    <div class="text-orange-600 text-5xl mb-4">
+                        <i class="fas fa-candy-cane"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Sweets</h3>
+                    <p class="text-gray-600">Traditional Indian sweets and desserts</p>
+                </div>
+                
+                <!-- Category 4 -->
+                <div class="card-hover bg-white rounded-lg overflow-hidden shadow-md text-center p-6">
+                    <div class="text-orange-600 text-5xl mb-4">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Bakery</h3>
+                    <p class="text-gray-600">Freshly baked goods and pastries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Menu Section -->
+    <section id="menu" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Our Popular Menu</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Paneer Butter Masala" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Paneer Butter Masala</h3>
+                            <span class="text-orange-600 font-bold">₹180</span>
+                        </div>
+                        <button class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Veg Biryani" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Veg Biryani</h3>
+                            <span class="text-orange-600 font-bold">₹150</span>
+                        </div>
+                        <button class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Margherita Pizza" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Margherita Pizza</h3>
+                            <span class="text-orange-600 font-bold">₹199</span>
+                        </div>
+                        <button class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 4 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1586448900407-7397af48d116?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gulab Jamun" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Gulab Jamun</h3>
+                            <span class="text-orange-600 font-bold">₹80</span>
+                        </div>
+                        <button class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 5 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1668040211980-10887678ca00?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chole Bhature" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Chole Bhature</h3>
+                            <span class="text-orange-600 font-bold">₹120</span>
+                        </div>
+                        <button class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 6 -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1558315952-a0325c00df2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chocolate Pastry" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-xl font-semibold">Chocolate Pastry</h3>
+                            <span class="text-orange-600 font-bold">₹90</span>
+                        </div>
+                        <button class="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-lg transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">About JK Bajar</h2>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    JK Bajar brings your favorite meals from Ateli's local restaurants straight to your doorstep. 
+                    Serving all 46 villages of Ateli block, we are committed to providing fresh, hygienic, and delicious food 
+                    with fast and reliable delivery. Our mission is to support local restaurants while making quality food 
+                    accessible to everyone in our community.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Contact Us</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Get in Touch</h3>
+                    
+                    <div class="mb-6">
+                        <div class="flex items-center mb-3">
+                            <div class="text-orange-600 text-xl mr-3">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <a href="tel:9817345868" class="text-gray-700 hover:text-orange-600">+91 9817345868</a>
+                        </div>
+                        
+                        <div class="flex items-center mb-3">
+                            <div class="text-orange-600 text-xl mr-3">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <a href="https://www.instagram.com/jkbajar12" target="_blank" class="text-gray-700 hover:text-orange-600">@jkbajar12</a>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="text-orange-600 text-xl mr-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <span class="text-gray-700">Ateli Mandi, Haryana</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <h4 class="text-lg font-semibold mb-3">Delivery Hours</h4>
+                        <p class="text-gray-700">Monday - Sunday: 10:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Send us a Message</h3>
+                    
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-1">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent" placeholder="Your Name">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-gray-700 mb-1">Phone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent" placeholder="Your Phone Number">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-1">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent" placeholder="Your Message"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <p>&copy; 2025 JK Bajar Ateli Mandi. All rights reserved.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://www.instagram.com/jkbajar12" target="_blank" class="text-white hover:text-orange-500 text-xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<!-- JavaScript -->
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            if (navMenu.style.height === '0px' || !navMenu.style.height) {
+                navMenu.style.height = navMenu.scrollHeight + 'px';
+            } else {
+                navMenu.style.height = '0px';
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.style.height = '0px';
+            });
+        });
+        
+        // Fade-in animation on scroll
+        const faders = document.querySelectorAll('.fade-in');
+        
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -100px 0px"
+        };
+        
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('appear');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+        
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+</body>
+</html>
